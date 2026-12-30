@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Allow the joshduck-com master branch to publish static files to the existing S3 bucket.
+Parameters:
+  CreateProvider:
+    Type: String
+    AllowedValues: ['yes', 'no']
+Conditions:
+  NeedsProvider: !Equals [!Ref CreateProvider, 'yes']
+Resources:
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: NeedsProvider
+    DeletionPolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+  WebsiteRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - NeedsProvider
+                - !Ref GitHubProvider
+                - !Sub 'arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: repo:joshduck/joshduck-com:ref:refs/heads/master
+      Policies:
+        - PolicyName: UploadWebsite
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource:
+                  - arn:aws:s3:::joshduck.com/*.html
+                  - arn:aws:s3:::joshduck.com/assets/*
+                  - arn:aws:s3:::joshduck.com/images/*
+                  - arn:aws:s3:::joshduck.com/talks/*
+                  - arn:aws:s3:::joshduck.com/random/*
+                  - arn:aws:s3:::joshduck.com/favicon.png
+                  - arn:aws:s3:::joshduck.com/manifest.json
+Outputs:
+  RoleArn:
+    Value: !GetAtt WebsiteRole.Arn
