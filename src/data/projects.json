@@ -1,54 +1,80 @@
 [
   {
-    "name": "Periodic Table",
-    "subtitle": "A pun that went viral",
-    "description":
-      "A periodic table of **HTML5** elements. This pun that went viral and I still stumble across it in the [weirdest places](http://bradfrost.com/blog/post/atomic-web-design/). The original is no longer available ([find out why](https://www.techdirt.com/articles/20150423/08252130770/designer-still-pursuing-bogus-takedown-periodic-table-html-elements-has-no-idea-how-copyright-works.shtml)) but can you visit [Mike Riethmuller's clone](https://madebymike.com.au/html5-periodic-table/) instead.",
+    "name": "Game Creator",
+    "year": 2026,
+    "description": "Build a 2D game by placing objects and painting terrain. Start without code, then change the rules with Python.",
     "urls": {
-      "/periodic-table.html": "Periodic Table"
+      "https://gamecreator.joshduck.com/": "Open Game Creator"
+    }
+  },
+  {
+    "name": "Unwobble",
+    "year": 2026,
+    "href": "https://unwobble.mov/",
+    "description": "Remove camera shake in your browser. Drag the divider to compare the original and stabilised footage, adjust the strength, then export a copy. Your video stays on your device.",
+    "urls": {
+      "https://unwobble.mov/app": "Unwobble a clip",
+      "https://unwobble.mov/app/?demo=highland": "Try a sample video"
+    }
+  },
+  {
+    "name": "All The Tags",
+    "year": 2018,
+    "description": "A mobile-friendly version of my original Periodic Table of HTML elements.",
+    "urls": {
+      "https://allthetags.com/": "Visit All The Tags"
     }
   },
   {
     "name": "React Bundle Preloading",
     "subtitle": "Experiment in faster page loads",
-    "description":
-      "Webpack dynamic imports allow us to split our application up into smaller chunks, which is a good thing. But because bundles are loaded only when used, we may end up waiting for several round trips as we load JavaScript. This project is a proof of concept that leads to faster page loads.",
+    "description": "Webpack dynamic imports allow us to split our application up into smaller chunks, which is a good thing. But because bundles are loaded only when used, we may end up waiting for several round trips as we load JavaScript. This project is a proof of concept that leads to faster page loads.",
     "urls": {
       "https://github.com/joshduck/webpack-dynamic-import": "GitHub"
-    }
+    },
+    "year": 2017
+  },
+  {
+    "name": "Animal Soundboard",
+    "description": "A children’s game built with WinJS and an early version of React for the Windows Store.",
+    "urls": {
+      "https://github.com/joshduck/soundboard": "GitHub"
+    },
+    "year": 2016
   },
   {
     "name": "PixelStir",
     "subtitle": "HTML5 canvas editor",
-    "description":
-      "Can HTML5 be used to create a Lightroom-like upload experience? PixelStir was a hackathon project that used canvas to provide filtering, cropping, resizing and Facebook upload functionality.",
+    "description": "Can HTML5 be used to create a Lightroom-like upload experience? PixelStir was a hackathon project that used canvas to provide filtering, cropping, resizing and Facebook upload functionality.",
     "urls": {
       "http://www.pixelstir.com/": "PixelStir.com",
       "https://github.com/joshduck/pixelstir": "GitHub"
-    }
-  },
-  {
-    "name": "Injector.js",
-    "description":
-      "My first GitHub project. A simple-ish JavaScript class to allow sane handling of document.write",
-    "urls": {
-      "https://github.com/joshduck/Injector.js": "GitHub"
-    }
-  },
-  {
-    "name": "Animal Soundboard",
-    "description":
-      "A a simple children's game built on WinJS. The first React-powered app on the Windows Store",
-    "urls": {
-      "https://github.com/joshduck/soundboard": "GitHub"
-    }
+    },
+    "year": 2013
   },
   {
     "name": "Stopwatch Widget",
-    "description":
-      "A simple stopwatch for Windows 7 and Windows Vista built using HTML, JS and CSS.",
+    "description": "A simple stopwatch for Windows 7 and Windows Vista built using HTML, JS and CSS.",
     "urls": {
       "https://github.com/joshduck/stopwatch/": "GitHub"
-    }
+    },
+    "year": 2010
+  },
+  {
+    "name": "Periodic Table",
+    "subtitle": "A pun that went viral",
+    "description": "A periodic table of **HTML5** elements. The original went viral in 2010. [Read what happened to it](/periodic-table.html) or explore [Mike Riethmuller’s version](https://madebymike.com.au/html5-periodic-table/).",
+    "urls": {
+      "/periodic-table.html": "Periodic Table"
+    },
+    "year": 2010
+  },
+  {
+    "name": "Injector.js",
+    "description": "My first GitHub project. A simple-ish JavaScript class to allow sane handling of document.write",
+    "urls": {
+      "https://github.com/joshduck/Injector.js": "GitHub"
+    },
+    "year": 2010
   }
 ]

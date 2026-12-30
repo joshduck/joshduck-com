@@ -1,24 +1,14 @@
 language: node_js
-
-sudo: required
-
-addons:
-  chrome: stable
-
 node_js:
-  - "stable"
-
-cache:
-  directories:
-    - node_modules
+  - "24"
+cache: npm
 
 install:
-  - yarn install
+  - npm ci
 
 script:
-  - yarn test
-  - yarn build
-  - yarn build-snap
+  - npm test
+  - npm run build
 
 deploy:
   provider: s3

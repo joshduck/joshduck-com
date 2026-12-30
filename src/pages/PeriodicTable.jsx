@@ -3,7 +3,7 @@ import Page from "../components/Page";
 import ActionLink from "../components/ActionLink";
 
 export default () => (
-  <Page title="404 Not Found">
+  <Page title="Periodic Table of HTML">
     <h1>Periodic Table of HTML</h1>
     <p>The periodic table is long gone, replaced by a new mobile version.</p>
     <p>
