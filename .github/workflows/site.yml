@@ -52,3 +52,18 @@ jobs:
         run: |
           aws s3 cp build/ s3://joshduck.com/ --recursive --exclude '*.html' --no-follow-symlinks
           aws s3 cp build/ s3://joshduck.com/ --recursive --exclude '*' --include '*.html' --content-type 'text/html; charset=utf-8' --cache-control 'no-cache' --no-follow-symlinks
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: website
+          path: build
+      - name: Check public pages against the published bundle
+        run: node deploy/verify.mjs
