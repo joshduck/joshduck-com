@@ -27,7 +27,8 @@ until the repository variable `AWS_DEPLOY_ROLE_ARN` is set.
    named `AWS_DEPLOY_ROLE_ARN`. No AWS access keys are needed.
 3. Run [Website](https://github.com/joshduck/joshduck-com/actions/workflows/site.yml)
    manually on master for the first upload. Check the publish job and verify
-   the public projects page. Subsequent pushes publish automatically.
+   the public projects page. Subsequent pushes by joshduck publish automatically. Only the owner can
+   trigger or rerun publishing from master.
 
 The workflow preserves existing bucket policies, DNS and CDN settings. It does
 not remove previously uploaded objects, including old blog files.
