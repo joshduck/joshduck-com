@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if ! command -v aws >/dev/null 2>&1; then
+  echo "AWS CLI not found. Open AWS CloudShell in the account that owns joshduck.com:" >&2
+  echo "https://ap-southeast-2.console.aws.amazon.com/cloudshell/home?region=ap-southeast-2" >&2
+  echo "Clone the repository there and run bash deploy/setup.sh from its root." >&2
+  exit 127
+fi
+
 cd "$(dirname "$0")"
 export AWS_DEFAULT_REGION=ap-southeast-2 AWS_REGION=ap-southeast-2 AWS_PAGER=""
 stack=joshduck-website-publisher
